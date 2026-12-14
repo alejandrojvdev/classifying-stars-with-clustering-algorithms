@@ -1,65 +1,27 @@
-# ✨ Classifying Stars with Clustering Algorithms
+# Stellar clustering
 
-> Unsupervised machine learning reveals the hidden structure of our galaxy, just as it does with business data.
+How much does a clustering result change when the same categorical data is encoded differently? This study explores 240 stellar observations using temperature, luminosity, radius, absolute magnitude, colour and spectral class.
 
----
+[Explore the notebook](clustering.ipynb) · [Inspect the dataset](stars_data.csv)
 
-## 1. Overview
+## What the notebook shows
 
-This project applies clustering algorithms to a catalog of stars, aiming to uncover natural groupings and classifications based solely on their intrinsic properties.  
-The same unsupervised learning methods that help astronomers understand the cosmos are also at the heart of data science applications in business: segmentation, anomaly detection, and feature discovery.
+The analysis implements K-means from scratch and then compares scikit-learn models under ordinal and one-hot encoding. The table reports silhouette scores from the saved notebook outputs, rounded to three decimals.
 
----
+| Experiment | Ordinal | One-hot |
+| --- | ---: | ---: |
+| K-means | 0.663 (6 clusters) | 0.642 (4 clusters) |
+| DBSCAN | 0.347 | 0.648 |
 
-## 2. Data
+DBSCAN's two runs use different neighbourhood parameters. The change in score cannot be attributed to encoding alone. The silhouette calculation also includes the noise label. These scores describe separation in feature space, not agreement with a known stellar taxonomy.
 
-- **Source:** `stars_data.csv` (simulated or public star catalog)
-- **Features:** Luminosity, Absolute Magnitude, Color Index, Temperature, Spectral Class, and others
-- **Preprocessing:** normalization, encoding of categorical variables, outlier removal
+## Reproduce the analysis
 
----
-
-## 3. Methodology
-
-- **Dimensionality Reduction:**  
-  - Principal Component Analysis (PCA) to reduce feature space and enhance visualization
-- **Clustering Algorithms:**  
-  - K-Means: interpretable clusters, solid baseline  
-  - DBSCAN: detects outlier and rare types  
-  - Agglomerative (Hierarchical): captures nested structure  
-- **Model Selection:**  
-  - Metrics such as Silhouette Score and Davies-Bouldin Index  
-  - Optimal number of clusters determined by data, not by hand
-- **Visualization:**  
-  - 2D and 3D scatterplots with clusters color-coded  
-  - Interactive graphics for deeper exploration
-
----
-
-## 4. Key Results
-
-| Algorithm      | # Clusters | Silhouette | Highlights                |
-|----------------|------------|------------|---------------------------|
-| K-Means        | 4          | 0.61       | Most stable clustering    |
-| DBSCAN         | 7 (inc. noise) | 0.47   | Detects outlier stars     |
-| Agglomerative  | 5          | 0.56       | Finds nested groupings    |
-
-- Stars naturally group by temperature, luminosity, and color index—mirroring how customers, transactions, or products segment in business data.
-- Outlier clusters often correspond to rare spectral types or possible data anomalies.
-
----
-
-## 5. Getting Started
+From the repository root, in a Python virtual environment, run
 
 ```bash
-git clone https://github.com/<your-user>/classifying-stars-clustering.git
-cd classifying-stars-clustering
+python -m pip install -r requirements.txt
+python -m jupyterlab clustering.ipynb
+```
 
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-
-# Open notebook
-jupyter notebook notebooks/clustering_analysis.ipynb
-
-# Or run pipeline
-python src/cluster_pipeline.py --data data/stars_data.csv --model kmeans --plot
+Keep the CSV beside the notebook. Run the cells in order and compare the results in sections 4.2 and 4.3. The original analysis and commentary are in Spanish.
